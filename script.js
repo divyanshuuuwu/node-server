@@ -1,16 +1,12 @@
 const express = require("express");
-
 const app = express()
+const path = require("path")
 
-app.use((req, res, next) =>{
-  console.log("middleware 1")
-  next()
-})
+app.use(express.json());
+app.use(express.urlencoded({extended:true}));
+app.use(express.static(path.join(__dirname, "public")))
+app.set('view engine' , 'ejs')
 
-app.use((req, res, next) =>{
-  console.log("middleware 2")
-  next()
-})
 
 app.get('/', (req, res) => {
   res.send('Hello World')
@@ -18,14 +14,9 @@ app.get('/', (req, res) => {
 })
 
 app.get("/profile", (req,res,next)=> {
-  // res.send("bye world")
- return next(new Error ("error aagya bhai"))
+  res.render("index")
 })
 
-app.use((err, req, res, next)=>{
-  console.error(err.stack)
-  res.status(500).send("error aagya server band")
-})
 
 app.listen(3000, () => {
   console.log('Server is running on http://localhost:3000')
