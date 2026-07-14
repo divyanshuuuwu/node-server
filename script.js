@@ -9,12 +9,21 @@ app.set('view engine' , 'ejs')
 
 
 app.get('/', (req, res) => {
-  res.send('Hello World')
+  res.render("index")
   
 })
 
-app.get("/profile", (req,res,next)=> {
-  res.render("index")
+
+app.get("/profile/:username", (req,res,next)=> {
+  
+  res.send(`welcome, ${req.params.username}`)
+  
+})
+
+app.get("/profile/:username/:age", (req,res,next)=> {
+  
+  res.send(`welcome, ${req.params.username}, your age is ${req.params.age}`)
+  
 })
 
 

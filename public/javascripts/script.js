@@ -1,1 +1,1 @@
-alert("hey this is my profile")
+alert("hey this is my home")
